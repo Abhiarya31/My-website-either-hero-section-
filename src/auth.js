@@ -1,5 +1,3 @@
-import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./auth-config.js";
-
 const signupForm = document.querySelector("#signup-form");
 const signinForm = document.querySelector("#signin-form");
 const signupStatus = document.querySelector("#signup-status");
@@ -16,7 +14,8 @@ const modalCloseButton = document.querySelector(".verification-close");
 const emailVerifiedReturn = new URLSearchParams(window.location.search).get("type") === "signup"
   || new URLSearchParams(window.location.hash.slice(1)).get("type") === "signup";
 
-let supabase;
+let authClient;
+const { url: supabaseUrl, publishableKey } = window.SUPABASE_CONFIG || {};
 let pendingVerificationEmail = "";
 let modalPreviousFocus;
 
@@ -91,7 +90,7 @@ if (!signupForm || !signinForm || !modal) {
   throw new Error("The authentication interface is missing required form elements.");
 }
 
-if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+if (!supabaseUrl || !publishableKey || !window.supabase?.createClient) {
   const setupMessage = "Authentication is not connected yet. Add your Supabase project URL and publishable key in src/auth-config.js to enable sign-up, email verification, Google/Apple sign-in and sign-in.";
   configStatus.textContent = setupMessage;
   signupStatus.textContent = "Account setup is temporarily unavailable until Supabase is configured.";
@@ -100,8 +99,7 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
   signinForm.querySelectorAll("button").forEach(button => { button.disabled = true; });
 } else {
   try {
-    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-    supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    authClient = window.supabase.createClient(supabaseUrl, publishableKey, {
       auth: {
         autoRefreshToken: true,
         detectSessionInUrl: true,
@@ -113,7 +111,7 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
 
     if (emailVerifiedReturn) showEmailVerifying();
 
-    supabase.auth.onAuthStateChange((event, session) => {
+    authClient.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_IN" && emailVerifiedReturn && session?.user?.email_confirmed_at) {
         showEmailVerified(session.user.email);
       }
@@ -126,7 +124,7 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
 
       try {
         const formData = new FormData(signupForm);
-        const { data, error } = await supabase.auth.signUp({
+        const { data, error } = await authClient.auth.signUp({
           email: formData.get("email"),
           password: formData.get("password"),
           options: {
@@ -157,7 +155,7 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
 
       try {
         const formData = new FormData(signinForm);
-        const { data, error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await authClient.auth.signInWithPassword({
           email: formData.get("email"),
           password: formData.get("password")
         });
@@ -193,7 +191,7 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
       modalStatus.textContent = "";
 
       try {
-        const { error } = await supabase.auth.resend({
+        const { error } = await authClient.auth.resend({
           type: "signup",
           email: pendingVerificationEmail,
           options: { emailRedirectTo: `${window.location.origin}${window.location.pathname}` }
@@ -222,7 +220,7 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
         signupStatus.textContent = `Connecting to ${provider === "apple" ? "Apple" : "Google"}…`;
 
         try {
-          const { error } = await supabase.auth.signInWithOAuth({
+          const { error } = await authClient.auth.signInWithOAuth({
             provider,
             options: { redirectTo: `${window.location.origin}${window.location.pathname}` }
           });
@@ -244,7 +242,7 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
 }
 
 resendButton.addEventListener("click", () => {
-  if (!supabase) modalStatus.textContent = "Configure Supabase in src/auth-config.js before requesting a verification link.";
+  if (!authClient) modalStatus.textContent = "Configure Supabase in src/auth-config.js before requesting a verification link.";
 });
 modalSigninButton.addEventListener("click", moveToSignin);
 modalCloseButton.addEventListener("click", closeVerificationModal);

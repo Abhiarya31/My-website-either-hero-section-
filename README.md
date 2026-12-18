@@ -4,15 +4,17 @@ Abhi Arya Photographer Studio website.
 
 ## Development
 
-Install dependencies and build the stylesheet:
+Install dependencies and build the site assets:
 
 ```sh
 npm install
 npm run build
 ```
 
-The build writes the Tailwind-processed stylesheet to `dist/styles.css`, which
-is loaded by `index.html`. Use `npm run watch:css` to rebuild it while editing.
+The build writes the Tailwind-processed stylesheet to `dist/styles.css` and
+copies the installed Supabase browser client to `dist/supabase.js`; both are
+loaded by `index.html`. Use `npm run watch:css` to rebuild the stylesheet while
+editing.
 
 ## Supabase authentication setup
 
@@ -27,6 +29,7 @@ Before using the flow:
 
 The publishable key is intended for browser use; never put a `service_role`
 key in this website. Account data access must be protected with Supabase Row
-Level Security policies. This is a static site, so it uses the Supabase browser
-client rather than Next.js server helpers or middleware, and does not provide a
-private application backend.
+Level Security policies. This is a static site, so it uses the installed
+`@supabase/supabase-js` browser client. `@supabase/ssr` is not used: it requires
+a server-rendered application to manage request cookies and refresh sessions,
+which this static site does not provide.
