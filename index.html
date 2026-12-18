@@ -3,170 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Abhi Arya Photographer Studio — wedding photography, cinematic videography, photo editing and family portraits.">
-  <meta name="theme-color" content="#100f0d">
-  <title>Abhi Arya | Photographer Studio</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300076A'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23D6B77D' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D6B77D'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="src/styles.css">
+  <meta name="description" content="Abhi Arya Photographer Studio in North Cheam, Surrey. Wedding photography, videography, editing and family portraits.">
+  <meta name="theme-color" content="#00076A">
+  <title>Abhi Arya Photographer Studio | Wedding & Family Photography</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300076A'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23F4F1EA' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D6B77D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="dist/styles.css">
   <script src="src/app.js" defer></script>
 </head>
-<body>
-  <header class="site-header glass">
-    <a class="brand" href="#home">ABHI <span>ARYA</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation"
-      aria-expanded="false">☰</button>
-    <nav class="navigation" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-      <a href="#booking">Appointments</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="button button-small" href="#booking">Book Now ↗</a>
+<body class="m-2 flex min-h-screen flex-col gap-2 bg-[#F4F1EA] p-2 text-stone-900 antialiased">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header sticky top-0 z-50 border-b border-stone-200/80 bg-[#F4F1EA]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <a class="brand text-sm font-bold uppercase tracking-[.18em] text-[#00076A] sm:text-base" href="#home">ABHI ARYA <span class="font-light tracking-normal">STUDIO</span></a>
+      <button class="menu-toggle rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-[#00076A] md:hidden" type="button" aria-controls="primary-navigation" aria-expanded="false"><span class="menu-toggle-label">Menu</span></button>
+      <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#journal">Journal</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#location">Location</a><a class="nav-book" href="#booking">Book a session ↗</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-image"></div>
-      <div class="hero-content reveal">
-        <span class="eyebrow">THE ART OF PRESERVING MOMENTS</span>
-        <h1>Welcome to <span>Abhi Arya</span><br>Photographer Studio</h1>
-        <p>Beautiful stories. Timeless photographs. Memories that last forever.</p>
-        <div class="hero-actions">
-          <a class="button" href="#services">Explore Services</a>
-          <a class="button button-glass" href="#booking">Book an Appointment</a>
+  <main class="flex flex-col gap-2" id="main">
+    <section class="hero-section scroll-mt-24 bg-[#00076A] text-white" id="home">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 lg:py-24">
+        <div>
+          <p class="eyebrow text-[#E6D19E]">NORTH CHEAM · SURREY · UNITED KINGDOM</p>
+          <h1 class="mt-6 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Your moments,<br><span class="font-serif italic text-[#E6D19E]">beautifully remembered.</span></h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-blue-100 sm:text-lg">Wedding photography, films and family portraits made with warmth, care and an eye for the moments that matter.</p>
+          <div class="mt-9 flex flex-wrap gap-3"><a class="button button-light" href="#booking">Plan your session ↗</a><a class="button button-outline-light" href="#services">Explore services</a></div>
+          <p class="hero-note mt-10 text-sm text-blue-100"><span class="hero-sparkle">✦</span> Personal, thoughtful photography from first hello to final photographs.</p>
         </div>
-      </div>
-      <span class="hero-caption">CAPTURING LIFE, ONE FRAME AT A TIME</span>
-    </section>
-
-    <section class="section" id="services">
-      <div class="section-heading reveal">
-        <span class="eyebrow">WHAT WE DO</span>
-        <h2>Our Photography <span>Services</span></h2>
-        <p>From once-in-a-lifetime celebrations to everyday family memories.</p>
-      </div>
-
-      <div class="service-grid">
-        <article class="service-card reveal">
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85"
-               alt="Romantic wedding celebration">
-          <div class="card-content">
-            <span class="number">01 / PHOTOGRAPHY</span>
-            <h3>Wedding Photoshoot</h3>
-            <p>Romantic, elegant photography capturing every meaningful moment.</p>
-            <a href="#booking" data-service="Wedding Photoshoot">Book this service ↗</a>
-          </div>
-        </article>
-
-        <article class="service-card reveal">
-          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85"
-               alt="Wedding couple captured on their special day">
-          <div class="card-content">
-            <span class="number">02 / CINEMATOGRAPHY</span>
-            <h3>Wedding Videography</h3>
-            <p>Cinematic storytelling and professional wedding film production.</p>
-            <a href="#booking" data-service="Wedding Videography">Book this service ↗</a>
-          </div>
-        </article>
-
-        <article class="service-card reveal">
-          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85"
-               alt="Professional photography equipment">
-          <div class="card-content">
-            <span class="number">03 / POST PRODUCTION</span>
-            <h3>Photo Editing</h3>
-            <p>Careful retouching, colour enhancement and polished final images.</p>
-            <a href="#booking" data-service="Photo Editing">Book this service ↗</a>
-          </div>
-        </article>
-
-        <article class="service-card reveal">
-          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85"
-               alt="Family enjoying a photography session">
-          <div class="card-content">
-            <span class="number">04 / PORTRAITS</span>
-            <h3>Family Portraits</h3>
-            <p>Beautiful family portraits that preserve your most precious memories.</p>
-            <a href="#booking" data-service="Family Portraits">Book this service ↗</a>
-          </div>
-        </article>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1500&q=85" alt="Newly married couple celebrating together" fetchpriority="high">
+          <div class="hero-image-caption"><span>THE ART OF PRESERVING MOMENTS</span><span>01 — 04</span></div>
+        </div>
       </div>
     </section>
 
-    <section class="booking-section section" id="booking">
-      <div class="booking-intro reveal">
-        <span class="eyebrow">LET'S CREATE SOMETHING BEAUTIFUL</span>
-        <h2>Reserve Your <span>Moment</span></h2>
-        <p>Tell us about your photography session and preferred appointment date.</p>
-        <div class="booking-note glass">
-          <span class="gold-icon">✦</span>
-          <div>
-            <strong>Made for your moments</strong>
-            <p>Choose your service and request a convenient time.</p>
-          </div>
-        </div>
+    <section class="intro-section px-5 py-16 sm:px-8 sm:py-24">
+      <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-[.65fr_1.35fr] md:gap-16">
+        <div><p class="eyebrow text-[#64748B]">A LITTLE ABOUT US</p><h2 class="section-title mt-4 text-3xl font-semibold leading-tight text-[#00076A] sm:text-4xl">A friendly studio for the moments that make a life.</h2></div>
+        <div class="max-w-3xl"><p class="text-lg leading-8 text-stone-700">Welcome! At Abhi Arya Photographer Studio, every love story deserves to be told with warmth, authenticity and care. Whether you are planning an intimate gathering or a grand celebration, we want you to feel comfortable, supported and genuinely valued from your first inquiry to the delivery of your photographs.</p><a class="text-link mt-6 inline-flex items-center gap-2 font-semibold text-[#00076A]" href="#contact">Come say hello ↗</a></div>
       </div>
-
-      <form class="booking-form glass" id="booking-form">
-        <h3>Appointment Request</h3>
-        <p class="form-subtitle">Complete the details below.</p>
-
-        <label for="full-name">Your name</label>
-        <input id="full-name" name="name" autocomplete="name"
-               placeholder="Full name" required>
-
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" autocomplete="email"
-               placeholder="you@example.com" required>
-
-        <label for="service">Select a service</label>
-        <select id="service" name="service" required>
-          <option value="">Choose your service</option>
-          <option>Wedding Photoshoot</option>
-          <option>Wedding Videography</option>
-          <option>Photo Editing</option>
-          <option>Family Portraits</option>
-        </select>
-
-        <div class="form-row">
-          <div>
-            <label for="date">Preferred date</label>
-            <input id="date" name="date" type="date" required>
-          </div>
-          <div>
-            <label for="time">Preferred time</label>
-            <input id="time" name="time" type="time" required>
-          </div>
-        </div>
-
-        <label for="message">Additional details</label>
-        <textarea id="message" name="message" rows="3"
-          placeholder="Tell us about your photography requirements..."></textarea>
-
-        <label class="consent">
-          <input type="checkbox" required>
-          <span>I agree to be contacted about my appointment request.</span>
-        </label>
-
-        <button class="button submit-button" type="submit">
-          Send Appointment Request ↗
-        </button>
-        <p id="form-status" role="status" aria-live="polite"></p>
-        <small>Submitting requests an appointment; it does not confirm availability.</small>
-      </form>
     </section>
 
-    <section class="contact-section section" id="contact">
-      <span class="eyebrow">LET'S TALK PHOTOGRAPHY</span>
-      <h2>Your story deserves <span>to be remembered.</span></h2>
-      <a class="button" href="#booking">Start Your Booking ↗</a>
+    <section class="journal-section scroll-mt-20 bg-white px-5 py-16 sm:px-8 sm:py-24" id="journal">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-heading mb-10 flex flex-wrap items-end justify-between gap-5"><div><p class="eyebrow text-[#64748B]">NOTES FROM THE STUDIO</p><h2 class="section-title mt-3 text-3xl font-semibold text-[#00076A] sm:text-4xl">Stories worth keeping</h2></div><p class="max-w-md leading-7 text-stone-600">Thoughts on photographs, celebrations and the people we hold close.</p></div>
+        <div class="grid gap-7 lg:grid-cols-2">
+          <article class="journal-card overflow-hidden rounded-3xl border border-stone-200 bg-[#F4F1EA]">
+            <img class="journal-image" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=85" alt="Newly married couple sharing a joyful moment" loading="lazy">
+            <div class="p-6 sm:p-8"><p class="eyebrow text-[#64748B]">WEDDINGS · 5 MIN READ</p><h3 class="mt-3 text-2xl font-semibold leading-snug text-[#00076A]">Capturing Every Moment: Why Wedding Photography Matters for Your Big Day</h3>
+              <p class="mt-4 leading-7 text-stone-700">Your wedding day is a joyful whirlwind of laughter, heartfelt vows and unforgettable connections. The hours fly by, but photographs let you return to the anticipation of getting ready, the emotion of your vows and the celebration on the dance floor.</p>
+              <p class="mt-4 leading-7 text-stone-700">A dedicated photography team helps preserve all of it—not just the big moments, but the little glances, happy tears and people who came to celebrate with you. We would be honoured to hear about your plans and help tell your story with care.</p>
+              <a class="text-link mt-5 inline-flex items-center gap-2 font-semibold text-[#00076A]" href="#booking">Talk about your wedding ↗</a>
+            </div>
+          </article>
+          <article class="journal-card overflow-hidden rounded-3xl border border-stone-200 bg-[#F4F1EA]">
+            <img class="journal-image" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85" alt="Family spending a happy moment together outdoors" loading="lazy">
+            <div class="p-6 sm:p-8"><p class="eyebrow text-[#64748B]">FAMILY · 6 MIN READ</p><h3 class="mt-3 text-2xl font-semibold leading-snug text-[#00076A]">Preserving What Matters Most: Why Family Portraits Are So Important</h3>
+              <p class="mt-4 leading-7 text-stone-700">Life moves quickly. Amid daily routines, work and school, months—or years—can pass without pausing to capture the people who mean the most. A family portrait gives you something lasting to hold onto.</p>
+              <h4 class="mt-5 font-semibold text-[#00076A]">A little family history, in the making</h4>
+              <p class="mt-2 leading-7 text-stone-700">Children grow in the blink of an eye. Portraits create a visual timeline of all those changes, while bringing everyone together to pause, laugh and focus on one another. They remind children of their belonging and love, and become heirlooms future generations can treasure.</p>
+              <p class="mt-4 leading-7 text-stone-700">And no one needs to be left behind the camera. Your family's story deserves to include everyone—just as you are, right now.</p>
+              <a class="text-link mt-5 inline-flex items-center gap-2 font-semibold text-[#00076A]" href="#booking">Plan a family portrait ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section scroll-mt-20 bg-[#00076A] px-5 py-16 text-white sm:px-8 sm:py-24" id="services">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-heading mx-auto mb-10 max-w-2xl text-center"><p class="eyebrow text-[#E6D19E]">WHAT WE DO</p><h2 class="section-title mt-3 text-3xl font-semibold sm:text-4xl">Photographs, films and everything in between</h2><p class="mt-4 leading-7 text-blue-100">Choose a service or tell us what you have in mind. We’ll shape the session around your story.</p></div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Wedding couple photographed during their celebration" loading="lazy"><div class="p-6"><p class="eyebrow text-[#E6D19E]">01 / PHOTOGRAPHY</p><h3 class="mt-3 text-xl font-semibold">Wedding Photoshoot</h3><p class="mt-2 leading-6 text-blue-100">Honest, elegant photographs of the people, details and moments that make your day yours.</p><a class="service-link mt-5 inline-flex items-center gap-2 font-semibold" href="#booking" data-service="Wedding photography, videography and editing">Enquire about weddings ↗</a></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80" alt="Camera ready to record a special event" loading="lazy"><div class="p-6"><p class="eyebrow text-[#E6D19E]">02 / FILM</p><h3 class="mt-3 text-xl font-semibold">Wedding Videography</h3><p class="mt-2 leading-6 text-blue-100">Cinematic coverage that brings the movement, voices and feeling of your day back to life.</p><a class="service-link mt-5 inline-flex items-center gap-2 font-semibold" href="#booking" data-service="Wedding photography, videography and editing">Enquire about a wedding film ↗</a></div></article>
+          <article class="service-card"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80" alt="Family gathered together for a portrait" loading="lazy"><div class="p-6"><p class="eyebrow text-[#E6D19E]">03 / PORTRAITS</p><h3 class="mt-3 text-xl font-semibold">Family Portraits</h3><p class="mt-2 leading-6 text-blue-100">Relaxed portraits that bring everyone into the frame and celebrate your family as it is today.</p><a class="service-link mt-5 inline-flex items-center gap-2 font-semibold" href="#booking" data-service="Family portrait">Book a family portrait ↗</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24" id="pricing">
+      <div class="mx-auto max-w-7xl">
+        <div class="section-heading mx-auto mb-10 max-w-2xl text-center"><p class="eyebrow text-[#64748B]">SIMPLE STARTING PRICES</p><h2 class="section-title mt-3 text-3xl font-semibold text-[#00076A] sm:text-4xl">A keepsake for every chapter</h2><p class="mt-4 leading-7 text-stone-600">Let us know what you’re planning and we’ll talk through the details before confirming your session.</p></div>
+        <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+          <article class="price-card"><div class="flex items-start justify-between gap-4"><div><p class="eyebrow text-[#64748B]">THE WEDDING STORY</p><h3 class="mt-3 text-2xl font-semibold text-[#00076A]">Photo, film & editing</h3></div><span class="price-mark" aria-hidden="true">✦</span></div><p class="mt-5 text-4xl font-semibold tracking-tight text-[#00076A]">£1,000.45</p><p class="mt-1 text-sm text-stone-500">Photography, videography and editing</p><ul class="mt-6 space-y-3 text-sm text-stone-700"><li><span class="list-check">✓</span> Wedding photography</li><li><span class="list-check">✓</span> Wedding videography</li><li><span class="list-check">✓</span> Edited final photographs and film</li></ul><a class="button button-primary mt-8 w-full" href="#booking" data-service="Wedding photography, videography and editing">Request wedding availability ↗</a></article>
+          <article class="price-card"><div class="flex items-start justify-between gap-4"><div><p class="eyebrow text-[#64748B]">THE FAMILY STORY</p><h3 class="mt-3 text-2xl font-semibold text-[#00076A]">Family portrait</h3></div><span class="price-mark" aria-hidden="true">✧</span></div><p class="mt-5 text-4xl font-semibold tracking-tight text-[#00076A]">£145</p><p class="mt-1 text-sm text-stone-500">Family portrait session</p><ul class="mt-6 space-y-3 text-sm text-stone-700"><li><span class="list-check">✓</span> A relaxed family photography session</li><li><span class="list-check">✓</span> Everyone together in the frame</li><li><span class="list-check">✓</span> Carefully edited final portraits</li></ul><a class="button button-primary mt-8 w-full" href="#booking" data-service="Family portrait">Request a family session ↗</a></article>
+        </div>
+        <p class="mt-6 text-center text-xs leading-5 text-stone-500">Prices shown as provided. Session details, availability and final deliverables are confirmed before booking.</p>
+      </div>
+    </section>
+
+    <section class="booking-section scroll-mt-20 bg-white px-5 py-16 sm:px-8 sm:py-24" id="booking">
+      <div class="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+        <div class="booking-intro lg:sticky lg:top-28"><p class="eyebrow text-[#64748B]">LET’S MAKE A PLAN</p><h2 class="section-title mt-4 text-3xl font-semibold leading-tight text-[#00076A] sm:text-4xl">Tell us when you’d like to make a memory.</h2><p class="mt-5 leading-7 text-stone-600">Share your preferred date, time and service. This sends an enquiry by email; your appointment is only confirmed once we reply and agree the details.</p><div class="mt-8 rounded-2xl bg-[#F4F1EA] p-5"><p class="font-semibold text-[#00076A]">A personal reply, from the studio</p><a class="text-link mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#00076A]" href="mailto:waspish_biters2@icloud.com">waspish_biters2@icloud.com ↗</a></div></div>
+        <form class="form-card" id="booking-form">
+          <h3 class="text-2xl font-semibold text-[#00076A]">Appointment enquiry</h3><p class="mt-1 text-sm text-stone-500">Fields marked required help us get back to you.</p>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <div class="field-group"><label for="booking-name">Your name <span>*</span></label><input id="booking-name" name="name" autocomplete="name" placeholder="Your full name" required></div>
+            <div class="field-group"><label for="booking-email">Email address <span>*</span></label><input id="booking-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="field-group sm:col-span-2"><label for="booking-service">What would you like? <span>*</span></label><select id="booking-service" name="service" required><option value="">Choose a service</option><option>Wedding photography, videography and editing</option><option>Family portrait</option><option>Other photography enquiry</option></select></div>
+            <div class="field-group"><label for="booking-date">Preferred date <span>*</span></label><input id="booking-date" name="date" type="date" required></div>
+            <div class="field-group"><label for="booking-time">Preferred time <span>*</span></label><input id="booking-time" name="time" type="time" required></div>
+            <div class="field-group sm:col-span-2"><label for="booking-message">A little about your plans</label><textarea id="booking-message" name="message" rows="4" placeholder="Wedding date, number of guests, family members, or anything else you’d like us to know."></textarea></div>
+          </div>
+          <label class="consent-row mt-5"><input name="consent" type="checkbox" required><span>I agree to be contacted about this enquiry. <span>*</span></span></label>
+          <button class="button button-primary mt-6 w-full sm:w-auto" type="submit">Prepare appointment email ↗</button>
+          <p class="form-status mt-4" id="booking-status" role="status" aria-live="polite"></p>
+          <p class="mt-3 text-xs leading-5 text-stone-500">This opens your email app with the enquiry details ready to send. No booking is confirmed until the studio replies.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="location-section scroll-mt-20 bg-[#00076A] px-5 py-16 text-white sm:px-8 sm:py-20" id="location">
+      <div class="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-[1fr_auto]"><div><p class="eyebrow text-[#E6D19E]">FIND THE STUDIO</p><h2 class="section-title mt-3 text-3xl font-semibold sm:text-4xl">A warm welcome in North Cheam</h2><address class="mt-5 not-italic leading-7 text-blue-100">Flat 7, Jeffery House<br>450 London Road, North Cheam<br>Surrey, SM3 8JB<br>United Kingdom</address></div><a class="button button-light" href="https://www.google.com/maps/search/?api=1&amp;query=Flat+7+Jeffery+House%2C+450+London+Road%2C+North+Cheam%2C+Surrey+SM3+8JB%2C+United+Kingdom" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div>
+    </section>
+
+    <section class="contact-section scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24" id="contact">
+      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+        <div><p class="eyebrow text-[#64748B]">LET’S TALK PHOTOGRAPHY</p><h2 class="section-title mt-4 text-3xl font-semibold leading-tight text-[#00076A] sm:text-4xl">We’d love to hear what you’re dreaming up.</h2><p class="mt-5 leading-7 text-stone-600">Questions about a wedding, family portrait or editing? Get in touch and tell us a little about it.</p>
+          <div class="mt-8 space-y-4">
+            <a class="contact-detail" href="mailto:waspish_biters2@icloud.com"><span class="contact-icon" aria-hidden="true">✉</span><span><small>Email</small><strong>waspish_biters2@icloud.com</strong></span></a>
+            <a class="contact-detail" href="tel:+447475731231"><span class="contact-icon" aria-hidden="true">☎</span><span><small>Phone</small><strong>+44 07475731231</strong></span></a>
+            <a class="contact-detail" href="#location"><span class="contact-icon" aria-hidden="true">⌖</span><span><small>Studio</small><strong>North Cheam, Surrey, UK</strong></span></a>
+          </div>
+        </div>
+        <form class="form-card" id="contact-form">
+          <h3 class="text-2xl font-semibold text-[#00076A]">Send the studio a note</h3><p class="mt-1 text-sm text-stone-500">The details are filled in for you—edit them if needed.</p>
+          <div class="mt-6 space-y-5">
+            <div class="field-group"><label for="contact-business">Business name</label><input id="contact-business" name="business" value="Abhi Arya Photographer Studio" required></div>
+            <div class="field-group"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" value="waspish_biters2@icloud.com" required></div>
+            <div class="field-group"><label for="contact-phone">Phone number</label><input id="contact-phone" name="phone" type="tel" value="+44 07475731231"></div>
+            <div class="field-group"><label for="contact-website">Website address</label><input id="contact-website" name="website" type="url" placeholder="https://yourwebsite.com"></div>
+            <div class="field-group"><label for="contact-message">Your message</label><textarea id="contact-message" name="message" rows="4" placeholder="How can we help?"></textarea></div>
+          </div>
+          <button class="button button-primary mt-6 w-full sm:w-auto" type="submit">Prepare contact email ↗</button>
+          <p class="form-status mt-4" id="contact-status" role="status" aria-live="polite"></p>
+          <p class="mt-3 text-xs leading-5 text-stone-500">Your email app will open with a message addressed to the studio. Please press Send there.</p>
+        </form>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <a class="brand" href="#home">ABHI <span>ARYA</span></a>
-    <p>© <span id="year"></span> Abhi Arya Photographer Studio.</p>
-    <a href="#home">Back to top ↑</a>
+  <footer class="bg-[#00076A] px-5 py-8 text-white sm:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><a class="brand text-sm font-bold uppercase tracking-[.18em]" href="#home">ABHI ARYA <span class="font-light tracking-normal">STUDIO</span></a><p class="text-sm text-blue-100">© <span id="year"></span> Abhi Arya Photographer Studio. All rights reserved.</p><a class="text-sm text-blue-100 transition hover:text-white" href="#home">Back to top ↑</a></div>
   </footer>
 </body>
 </html>
