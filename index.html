@@ -9,6 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300076A'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23F4F1EA' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D6B77D'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="dist/styles.css">
   <script src="src/app.js" defer></script>
+  <script type="module" src="src/auth.js"></script>
 </head>
 <body class="m-2 flex min-h-screen flex-col gap-2 bg-[#F4F1EA] p-2 text-stone-900 antialiased">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +18,7 @@
       <a class="brand text-sm font-bold uppercase tracking-[.18em] text-[#00076A] sm:text-base" href="#home">ABHI ARYA <span class="font-light tracking-normal">STUDIO</span></a>
       <button class="menu-toggle rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-[#00076A] md:hidden" type="button" aria-controls="primary-navigation" aria-expanded="false"><span class="menu-toggle-label">Menu</span></button>
       <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#journal">Journal</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#location">Location</a><a class="nav-book" href="#booking">Book a session ↗</a>
+        <a href="#home">Home</a><a href="#journal">Journal</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#location">Location</a><a href="#account">Account</a><a class="nav-book" href="#booking">Book a session ↗</a>
       </nav>
     </div>
   </header>
@@ -143,7 +144,77 @@
         </form>
       </div>
     </section>
+
+    <section class="auth-section scroll-mt-20 bg-[#F4F1EA] px-5 py-16 sm:px-8 sm:py-24" id="account">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto mb-10 max-w-2xl text-center">
+          <p class="eyebrow text-[#64748B]">YOUR STUDIO ACCOUNT</p>
+          <h2 class="section-title mt-3 text-3xl font-semibold text-[#00076A] sm:text-4xl">Sign up or sign in</h2>
+          <p class="mt-4 leading-7 text-stone-600">Create an account to keep in touch with the studio and manage your enquiries.</p>
+        </div>
+
+        <div class="mx-auto grid max-w-5xl gap-6 lg:grid-cols-2">
+          <form class="auth-card" id="signup-form">
+            <p class="eyebrow text-[#64748B]">NEW HERE?</p>
+            <h3 class="mt-2 text-2xl font-semibold text-[#00076A]">Create your account</h3>
+            <div class="mt-6 space-y-4">
+              <div class="field-group">
+                <label for="signup-name">Full name</label>
+                <input id="signup-name" name="name" autocomplete="name" placeholder="Enter your full name" required>
+              </div>
+              <div class="field-group">
+                <label for="signup-email">Email address</label>
+                <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address ✉️" required>
+              </div>
+              <div class="field-group">
+                <label for="signup-password">Password</label>
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password 🔒" required>
+              </div>
+            </div>
+            <button class="button button-primary mt-6 w-full" type="submit">Sign up</button>
+            <p class="auth-status mt-3" id="signup-status" role="status" aria-live="polite"></p>
+            <p class="my-4 text-center text-sm leading-6 text-stone-600">If you do not have an account, please sign up with email or use Apple or Google.</p>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <button class="button button-social" type="button" data-oauth-provider="apple">Continue with Apple</button>
+              <button class="button button-social" type="button" data-oauth-provider="google">Continue with Google</button>
+            </div>
+            <p class="mt-4 text-xs leading-5 text-stone-500">A verification email is required before email/password sign-in can be used.</p>
+          </form>
+
+          <form class="auth-card" id="signin-form">
+            <p class="eyebrow text-[#64748B]">WELCOME BACK</p>
+            <h3 class="mt-2 text-2xl font-semibold text-[#00076A]">Sign in</h3>
+            <div class="mt-6 space-y-4">
+              <div class="field-group">
+                <label for="signin-email">Email address</label>
+                <input id="signin-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+              </div>
+              <div class="field-group">
+                <label for="signin-password">Password</label>
+                <input id="signin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password 🔒" required>
+              </div>
+            </div>
+            <button class="button button-primary mt-6 w-full" type="submit">Sign in</button>
+            <p class="auth-status mt-3" id="signin-status" role="status" aria-live="polite"></p>
+            <p class="mt-4 text-center text-sm text-stone-600">Need an account? <a class="font-semibold text-[#00076A] underline underline-offset-2" href="#signup-form">Sign up</a></p>
+          </form>
+        </div>
+        <p class="mx-auto mt-6 max-w-3xl text-center text-xs leading-5 text-stone-500" id="auth-config-status" role="status"></p>
+      </div>
+    </section>
   </main>
+
+  <div class="verification-backdrop" id="verification-modal" hidden>
+    <section class="verification-card" role="dialog" aria-modal="true" aria-labelledby="verification-title" aria-describedby="verification-message">
+      <button class="verification-close" type="button" aria-label="Close verification message">×</button>
+      <div class="verification-icon" id="verification-icon" aria-hidden="true">✉</div>
+      <h2 class="mt-4 text-2xl font-semibold text-[#00076A]" id="verification-title">Verify your email address</h2>
+      <p class="mt-3 leading-6 text-stone-600" id="verification-message"></p>
+      <button class="button button-primary mt-6 w-full" id="resend-verification" type="button">Send verification link</button>
+      <p class="auth-status mt-3" id="verification-status" role="status" aria-live="polite"></p>
+      <button class="mt-3 w-full py-2 text-sm font-semibold text-stone-600 underline underline-offset-2" id="verification-signin" type="button">Go to sign in</button>
+    </section>
+  </div>
 
   <footer class="bg-[#00076A] px-5 py-8 text-white sm:px-8">
     <div class="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><a class="brand text-sm font-bold uppercase tracking-[.18em]" href="#home">ABHI ARYA <span class="font-light tracking-normal">STUDIO</span></a><p class="text-sm text-blue-100">© <span id="year"></span> Abhi Arya Photographer Studio. All rights reserved.</p><a class="text-sm text-blue-100 transition hover:text-white" href="#home">Back to top ↑</a></div>
