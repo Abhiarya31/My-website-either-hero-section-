@@ -7,11 +7,6 @@
   <meta name="theme-color" content="#00076A">
   <title>Abhi Arya Photographer Studio | Wedding & Family Photography</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300076A'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23F4F1EA' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D6B77D'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="dist/styles.css">
-  <script src="src/app.js" defer></script>
-  <script src="src/auth-config.js" defer></script>
-  <script src="dist/supabase.js" defer></script>
-  <script src="src/auth.js" defer></script>
 </head>
 <body class="m-2 flex min-h-screen flex-col gap-2 bg-[#F4F1EA] p-2 text-stone-900 antialiased">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,7 +15,7 @@
       <a class="brand text-sm font-bold uppercase tracking-[.18em] text-[#00076A] sm:text-base" href="#home">ABHI ARYA <span class="font-light tracking-normal">STUDIO</span></a>
       <button class="menu-toggle rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-[#00076A] md:hidden" type="button" aria-controls="primary-navigation" aria-expanded="false"><span class="menu-toggle-label">Menu</span></button>
       <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#journal">Journal</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#location">Location</a><a href="#account">Account</a><a class="nav-book" href="#booking">Book a session ↗</a>
+        <a href="#home">Home</a><a href="#journal">Journal</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#location">Location</a><a href="#account">Account</a><a href="#todos">Updates</a><a class="nav-book" href="#booking">Book a session ↗</a>
       </nav>
     </div>
   </header>
@@ -204,6 +199,17 @@
         <p class="mx-auto mt-6 max-w-3xl text-center text-xs leading-5 text-stone-500" id="auth-config-status" role="status"></p>
       </div>
     </section>
+
+    <section class="scroll-mt-20 bg-white px-5 py-16 sm:px-8 sm:py-24" id="todos">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto mb-8 max-w-2xl text-center">
+          <p class="eyebrow text-[#64748B]">FROM THE DATABASE</p>
+          <h2 class="section-title mt-3 text-3xl font-semibold text-[#00076A] sm:text-4xl">Studio updates</h2>
+        </div>
+        <!-- SUPABASE_TODOS -->
+      </div>
+    </section>
+
   </main>
 
   <div class="verification-backdrop" id="verification-modal" hidden>

@@ -4,32 +4,49 @@ Abhi Arya Photographer Studio website.
 
 ## Development
 
-Install dependencies and build the site assets:
+Install dependencies and start the Next.js development server:
 
 ```sh
-npm install
-npm run build
+npm ci
+npm run dev
 ```
 
-The build writes the Tailwind-processed stylesheet to `dist/styles.css` and
-copies the installed Supabase browser client to `dist/supabase.js`; both are
-loaded by `index.html`. Use `npm run watch:css` to rebuild the stylesheet while
-editing.
+Build and run the production server locally:
+
+```sh
+npm run build
+npm start
+```
+
+The existing Tailwind source and generated stylesheets are kept as-is. Use
+`npm run watch:css` only when intentionally changing the styles.
 
 ## Supabase authentication setup
 
-The sign-up, email verification and sign-in UI is wired to Supabase Auth. The
-project URL and public publishable key are configured in `src/auth-config.js`.
-Before using the flow:
+The site uses `@supabase/ssr` for browser and server clients, and the Next.js
+request proxy refreshes auth sessions. Copy `.env.example` to `.env.local` for local work.
+Set the same `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` values in the Vercel project settings.
+The publishable key is intended for browser use; never use a `service_role`
+key here.
 
-1. In Supabase Auth settings, enable email confirmations and add the deployed
-   website URL (including its GitHub Pages path) to the allowed redirect URLs.
-2. Configure Google and Apple OAuth credentials in Supabase before using those
-   provider buttons.
+The sign-up, email verification and sign-in UI remains wired to Supabase Auth.
+In Supabase Auth settings:
 
-The publishable key is intended for browser use; never put a `service_role`
-key in this website. Account data access must be protected with Supabase Row
-Level Security policies. This is a static site, so it uses the installed
-`@supabase/supabase-js` browser client. `@supabase/ssr` is not used: it requires
-a server-rendered application to manage request cookies and refresh sessions,
-which this static site does not provide.
+1. Enable email confirmations and add the deployed Vercel URL to the allowed
+   redirect URLs.
+2. Configure Google and Apple OAuth credentials before using those provider
+   buttons.
+
+The homepage reads `id` and `name` from `public.todos`. Apply the migration in
+`supabase/migrations/` to the Supabase project before using the updates section.
+It enables RLS and grants `anon` and `authenticated` roles read-only access;
+client-side writes are not allowed. If the SQL was run manually in the dashboard,
+the table already exists but the Supabase CLI migration history is not updated;
+reconcile that history before applying migrations with the CLI.
+
+## Deployment
+
+Connect this GitHub repository to Vercel to enable automatic deployments. The
+GitHub Actions workflow runs the Next.js production build on pushes to `main`;
+Vercel needs the Supabase environment variables above before deployment.

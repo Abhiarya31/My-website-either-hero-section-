@@ -1,5 +1,6 @@
 "use strict";
 
+export function initializeSiteInteractions() {
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
 
@@ -72,3 +73,4 @@ if (contactForm && contactStatus) {
 
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
+}

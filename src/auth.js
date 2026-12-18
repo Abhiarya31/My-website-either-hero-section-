@@ -14,8 +14,6 @@ const modalCloseButton = document.querySelector(".verification-close");
 const emailVerifiedReturn = new URLSearchParams(window.location.search).get("type") === "signup"
   || new URLSearchParams(window.location.hash.slice(1)).get("type") === "signup";
 
-let authClient;
-const { url: supabaseUrl, publishableKey } = window.SUPABASE_CONFIG || {};
 let pendingVerificationEmail = "";
 let modalPreviousFocus;
 
@@ -86,12 +84,13 @@ function moveToSignin() {
   document.querySelector("#signin-email").focus({ preventScroll: true });
 }
 
+export function initializeAuth(authClient) {
 if (!signupForm || !signinForm || !modal) {
   throw new Error("The authentication interface is missing required form elements.");
 }
 
-if (!supabaseUrl || !publishableKey || !window.supabase?.createClient) {
-  const setupMessage = "Authentication is not connected yet. Add your Supabase project URL and publishable key in src/auth-config.js to enable sign-up, email verification, Google/Apple sign-in and sign-in.";
+if (!authClient) {
+  const setupMessage = "Authentication is not connected yet. Configure NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to enable sign-up, email verification, Google/Apple sign-in and sign-in.";
   configStatus.textContent = setupMessage;
   signupStatus.textContent = "Account setup is temporarily unavailable until Supabase is configured.";
   signinStatus.textContent = "Sign-in is temporarily unavailable until Supabase is configured.";
@@ -99,14 +98,6 @@ if (!supabaseUrl || !publishableKey || !window.supabase?.createClient) {
   signinForm.querySelectorAll("button").forEach(button => { button.disabled = true; });
 } else {
   try {
-    authClient = window.supabase.createClient(supabaseUrl, publishableKey, {
-      auth: {
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
-        persistSession: true
-      }
-    });
-
     configStatus.textContent = "";
 
     if (emailVerifiedReturn) showEmailVerifying();
@@ -242,7 +233,7 @@ if (!supabaseUrl || !publishableKey || !window.supabase?.createClient) {
 }
 
 resendButton.addEventListener("click", () => {
-  if (!authClient) modalStatus.textContent = "Configure Supabase in src/auth-config.js before requesting a verification link.";
+  if (!authClient) modalStatus.textContent = "Configure the Supabase environment variables before requesting a verification link.";
 });
 modalSigninButton.addEventListener("click", moveToSignin);
 modalCloseButton.addEventListener("click", closeVerificationModal);
@@ -252,3 +243,4 @@ modal.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !modal.hidden) closeVerificationModal();
 });
+}
